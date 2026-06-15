@@ -39,7 +39,7 @@ A web-based FASTag Fraud Detection Dashboard that detects suspicious vehicle mov
 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/FASTag-Fraud-Detection.git
+git clone https://github.com/ishaanbtechcse-rgb/FASTag-Fraud-Detection.git
 ```
 
 2. Install dependencies

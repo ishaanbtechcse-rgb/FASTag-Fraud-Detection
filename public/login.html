@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Login</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#111827;
+color:white;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+height:100vh;
+}
+
+.box{
+
+background:#1f2937;
+
+padding:30px;
+
+width:350px;
+
+border-radius:10px;
+}
+
+input{
+
+width:100%;
+
+padding:10px;
+
+margin-top:10px;
+margin-bottom:10px;
+
+box-sizing:border-box;
+}
+
+button{
+
+width:100%;
+
+padding:10px;
+
+margin-top:10px;
+
+border:none;
+
+cursor:pointer;
+
+border-radius:5px;
+}
+
+.login{
+background:#2563eb;
+color:white;
+}
+
+.register{
+background:#16a34a;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>
+FASTag Fraud Detection
+</h2>
+
+<input
+type="text"
+id="username"
+placeholder="Username">
+
+<input
+type="password"
+id="password"
+placeholder="Password">
+
+<button
+class="login"
+onclick="login()">
+
+Login
+
+</button>
+
+<button
+class="register"
+onclick="registerUser()">
+
+Register
+
+</button>
+
+</div>
+
+<script>
+
+async function registerUser(){
+
+const username =
+document.getElementById(
+"username"
+).value;
+
+const password =
+document.getElementById(
+"password"
+).value;
+
+const response =
+await fetch(
+"/api/register",
+{
+method:"POST",
+headers:{
+"Content-Type":
+"application/json"
+},
+body:JSON.stringify({
+username,
+password
+})
+}
+);
+
+const result =
+await response.json();
+
+alert(
+result.success
+?
+"Registration Successful"
+:
+result.message
+);
+
+}
+
+async function login(){
+
+const username =
+document.getElementById(
+"username"
+).value;
+
+const password =
+document.getElementById(
+"password"
+).value;
+
+const response =
+await fetch(
+"/api/login",
+{
+method:"POST",
+headers:{
+"Content-Type":
+"application/json"
+},
+body:JSON.stringify({
+username,
+password
+})
+}
+);
+
+const result =
+await response.json();
+
+if(result.success){
+
+localStorage.setItem(
+"loggedIn",
+"true"
+);
+
+localStorage.setItem(
+"username",
+username
+);
+
+window.location =
+"index.html";
+
+}
+else{
+
+alert(
+"Invalid Credentials"
+);
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

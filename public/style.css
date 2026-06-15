@@ -1,0 +1,28 @@
+body{
+    font-family: Arial, sans-serif;
+    margin:20px;
+    text-align:center;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:30px;
+}
+
+th{
+    background:black;
+    color:white;
+    padding:12px;
+}
+
+td{
+    border:1px solid #ccc;
+    padding:10px;
+}
+
+#map{
+    height:600px;
+    width:100%;
+    border:1px solid #ccc;
+}

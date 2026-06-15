@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FASTag Fraud Detection Dashboard</title>
+
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#111827;
+color:white;
+}
+
+.container{
+display:flex;
+height:100vh;
+}
+
+.sidebar{
+
+width:250px;
+
+background:#1f2937;
+
+padding:20px;
+}
+
+.sidebar h2{
+margin-bottom:30px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar li{
+padding:15px;
+margin-bottom:10px;
+background:#374151;
+border-radius:8px;
+}
+
+.main{
+
+flex:1;
+
+padding:20px;
+
+overflow:auto;
+}
+
+.header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:20px;
+}
+
+.logout-btn{
+
+background:#ef4444;
+
+border:none;
+
+padding:10px 20px;
+
+color:white;
+
+border-radius:8px;
+
+cursor:pointer;
+}
+
+.search-box{
+
+display:flex;
+
+gap:10px;
+
+margin-bottom:20px;
+}
+
+.search-box input{
+
+flex:1;
+
+padding:12px;
+
+font-size:16px;
+
+border:none;
+
+border-radius:8px;
+}
+
+.search-box button{
+
+padding:12px 25px;
+
+background:#2563eb;
+
+border:none;
+
+border-radius:8px;
+
+color:white;
+
+cursor:pointer;
+}
+
+.cards{
+
+display:grid;
+
+grid-template-columns:
+repeat(4,1fr);
+
+gap:15px;
+
+margin-bottom:20px;
+}
+
+.card{
+
+background:#1f2937;
+
+padding:20px;
+
+border-radius:10px;
+}
+
+.card h3{
+
+color:#9ca3af;
+
+margin-bottom:10px;
+}
+
+.card p{
+
+font-size:24px;
+
+font-weight:bold;
+}
+
+#fraudResult{
+
+background:#1f2937;
+
+padding:20px;
+
+border-radius:10px;
+
+margin-bottom:20px;
+}
+
+#map{
+
+height:600px;
+
+border-radius:10px;
+
+overflow:hidden;
+}
+
+details{
+
+background:#1f2937;
+
+padding:15px;
+
+border-radius:10px;
+
+margin-top:15px;
+}
+
+summary{
+
+cursor:pointer;
+
+font-weight:bold;
+}
+
+table{
+
+width:100%;
+
+margin-top:15px;
+
+border-collapse:collapse;
+}
+
+th,td{
+
+padding:10px;
+
+border:1px solid #374151;
+}
+
+th{
+
+background:#374151;
+}
+
+.low{
+color:#22c55e;
+}
+
+.medium{
+color:#f59e0b;
+}
+
+.high{
+color:#ef4444;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h2>
+🚚 FASTag Fraud
+</h2>
+
+<ul>
+
+<li>
+<i class="fa-solid fa-chart-line"></i>
+ Dashboard
+</li>
+
+<li>
+<i class="fa-solid fa-truck"></i>
+ Vehicle Search
+</li>
+
+<li>
+<i class="fa-solid fa-route"></i>
+ Route Analysis
+</li>
+
+<li>
+<i class="fa-solid fa-triangle-exclamation"></i>
+ Fraud Detection
+</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<div class="header">
+
+<h1>
+FASTag Fraud Detection Dashboard
+</h1>
+
+<button
+class="logout-btn"
+onclick="logout()">
+
+Logout
+
+</button>
+
+</div>
+<div
+style="
+background:#1f2937;
+padding:10px;
+margin-bottom:15px;
+border-radius:10px;
+">
+
+Logged In User:
+
+<b id="currentUser">
+-
+</b>
+
+</div>
+
+<div class="search-box">
+
+<input
+type="text"
+id="vehicleInput"
+placeholder="Enter Vehicle Number">
+
+<button
+onclick="searchVehicle()">
+
+🔍 Search
+
+</button>
+
+<button
+onclick="downloadReport()"
+style="
+background:#16a34a;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
+">
+
+📄 Download Report
+
+</button>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>
+Vehicle
+</h3>
+
+<p id="vehicleCard">
+-
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+Toll Hits
+</h3>
+
+<p id="hitsCard">
+-
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+Risk Score
+</h3>
+
+<p id="scoreCard">
+-
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+Risk Level
+</h3>
+
+<p id="levelCard">
+-
+</p>
+
+</div>
+
+</div>
+
+<div id="fraudResult">
+
+<h2>
+Vehicle Analysis
+</h2>
+
+<p>
+Enter a vehicle number to begin analysis.
+</p>
+
+</div>
+
+<div
+style="
+background:#1f2937;
+padding:12px;
+margin-bottom:10px;
+border-radius:8px;
+display:flex;
+gap:25px;
+font-weight:bold;
+">
+
+<span style="color:red;">
+■ FASTag Route
+</span>
+
+<span style="color:blue;">
+■ E-Way Route (Delhi)
+</span>
+
+<span style="color:purple;">
+■ E-Way Route (Kochi)
+</span>
+
+</div>
+
+<div id="map"></div> 
+</div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://unpkg.com/@mapbox/polyline"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>

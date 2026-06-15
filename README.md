@@ -76,12 +76,6 @@ The dashboard analyzes:
 
 ---
 
-## 📷 Dashboard
-
-> Add screenshots of your dashboard here after uploading them.
-
----
-
 ## 📚 Academic Project
 
 This project was developed as part of an academic mini project to demonstrate fraud detection in FASTag-enabled transportation systems.
